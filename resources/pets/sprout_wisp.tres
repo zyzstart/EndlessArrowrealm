@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PetData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/PetData.gd" id="1_pet"]
+
+[resource]
+script = ExtResource("1_pet")
+id = "sprout_wisp"
+display_name = "Sprout Wisp"
+follow_distance = 1.8
+follow_speed = 5.5
+attack_range = 13.0
+attack_damage = 5.0
+attack_cooldown = 1.25
+projectile_speed = 14.0
+attack_style = "split_shot"
+effect_value = 0.0
+damage_per_level = 2.0
+cooldown_multiplier_per_level = 0.94
+evolve_level = 3
+evolved_range_bonus = 4.0
+evolved_projectile_speed_bonus = 4.0

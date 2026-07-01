@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PetData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/PetData.gd" id="1_pet"]
+
+[resource]
+script = ExtResource("1_pet")
+id = "stone_cub"
+display_name = "Stone Cub"
+follow_distance = 2.1
+follow_speed = 4.6
+attack_range = 9.5
+attack_damage = 8.0
+attack_cooldown = 1.7
+projectile_speed = 11.5
+attack_style = "heavy_slow"
+effect_value = 0.55
+damage_per_level = 3.2
+cooldown_multiplier_per_level = 0.96
+evolve_level = 3
+evolved_range_bonus = 2.0
+evolved_projectile_speed_bonus = 2.5

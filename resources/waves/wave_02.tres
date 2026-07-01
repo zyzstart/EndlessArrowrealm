@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WaveData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/WaveData.gd" id="1_wave"]
+[ext_resource type="Resource" path="res://resources/enemies/training_wisp.tres" id="2_enemy"]
+[ext_resource type="Resource" path="res://resources/enemies/lane_runner.tres" id="3_runner"]
+[ext_resource type="Resource" path="res://resources/enemies/lane_guard.tres" id="4_guard"]
+
+[resource]
+script = ExtResource("1_wave")
+id = "wave_02"
+display_name = "Altar Push"
+start_time = 26
+enemy_count = 14
+spawn_interval = 0.65
+enemy_data = ExtResource("2_enemy")
+enemy_pool = Array[Resource]([ExtResource("2_enemy"), ExtResource("3_runner"), ExtResource("2_enemy"), ExtResource("4_guard")])
+gold_clear_bonus = 8
+wood_clear_bonus = 4

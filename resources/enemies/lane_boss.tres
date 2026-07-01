@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemyData.gd" id="1_enemy"]
+[ext_resource type="Resource" path="res://resources/enemies/training_wisp.tres" id="2_minion"]
+
+[resource]
+script = ExtResource("1_enemy")
+display_name = "Altar Brute"
+max_health = 180.0
+move_speed = 2.2
+contact_damage = 14.0
+home_damage = 35.0
+experience_value = 35
+gold_value = 18
+wood_value = 12
+ability = "summon_minion"
+ability_radius = 0.0
+ability_interval = 7.0
+ability_value = 0.0
+summon_data = ExtResource("2_minion")
+summon_count = 2

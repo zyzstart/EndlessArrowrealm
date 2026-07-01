@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemyData.gd" id="1_enemy"]
+
+[resource]
+script = ExtResource("1_enemy")
+display_name = "Training Wisp"
+max_health = 26.0
+move_speed = 3.2
+contact_damage = 8.0
+home_damage = 6.0
+experience_value = 5
+gold_value = 2
+wood_value = 1

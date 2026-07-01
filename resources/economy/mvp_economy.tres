@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EconomyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EconomyData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "mvp_economy"
+display_name = "MVP Economy"
+skill_roll_cost_step = 4
+stat_purchase_start_cost = 10
+stat_purchase_cost_step = 5
+repair_cost_step = 3
+home_upgrade_cost_step = 8
+home_upgrade_health_bonus = 35.0
+equipment_upgrade_cost_step = 5
+pet_upgrade_cost_step = 5
+elite_summon_cost_step = 8

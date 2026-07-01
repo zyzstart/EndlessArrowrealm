@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/UpgradeData.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "heartwood"
+title = "Heartwood"
+description = "Passive: max health +20 and heal 20."
+school = "defense"
+stat = "max_health"
+value = 20.0

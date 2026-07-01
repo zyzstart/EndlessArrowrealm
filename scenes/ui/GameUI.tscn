@@ -1,0 +1,81 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/GameUI.gd" id="1_script"]
+
+[node name="GameUI" type="CanvasLayer"]
+script = ExtResource("1_script")
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = -20.0
+
+[node name="Rows" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TopRow" type="HBoxContainer" parent="Margin/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HealthBar" type="ProgressBar" parent="Margin/Rows/TopRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 24)
+layout_mode = 2
+show_percentage = false
+
+[node name="HomeBar" type="ProgressBar" parent="Margin/Rows/TopRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 24)
+layout_mode = 2
+show_percentage = false
+
+[node name="LevelLabel" type="Label" parent="Margin/Rows/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Level 1"
+
+[node name="TimeLabel" type="Label" parent="Margin/Rows/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+text = "00:00"
+horizontal_alignment = 2
+
+[node name="ExperienceBar" type="ProgressBar" parent="Margin/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(460, 18)
+layout_mode = 2
+show_percentage = false
+
+[node name="WalletLabel" type="Label" parent="Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Gold 0 | Wood 0"
+
+[node name="WaveLabel" type="Label" parent="Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Wave pending"
+
+[node name="HomeShieldLabel" type="Label" parent="Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Home shield 0"
+visible = false
+
+[node name="PromptLabel" type="Label" parent="Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+visible = false
+
+[node name="MessageLabel" type="Label" parent="Margin/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+visible = false

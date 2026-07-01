@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/Pet.gd" id="1_script"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_pet"]
+radius = 0.32
+height = 0.64
+
+[sub_resource type="BoxMesh" id="BoxMesh_wing"]
+size = Vector3(0.12, 0.04, 0.5)
+
+[node name="SproutWisp" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_pet")
+
+[node name="LeftWing" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, -0.35, 0, 0)
+mesh = SubResource("BoxMesh_wing")
+
+[node name="RightWing" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 0.35, 0, 0)
+mesh = SubResource("BoxMesh_wing")
+
+[node name="AttackTimer" type="Timer" parent="."]

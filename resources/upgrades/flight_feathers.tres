@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/UpgradeData.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "flight_feathers"
+title = "Flight Feathers"
+description = "Passive: basic attack projectile speed +3."
+school = "basic"
+stat = "projectile_speed"
+value = 3.0
+min_level = 2

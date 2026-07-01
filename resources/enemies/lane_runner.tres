@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemyData.gd" id="1_enemy"]
+
+[resource]
+script = ExtResource("1_enemy")
+display_name = "Lane Runner"
+max_health = 18.0
+move_speed = 4.4
+contact_damage = 7.0
+home_damage = 8.0
+experience_value = 5
+gold_value = 2
+wood_value = 1

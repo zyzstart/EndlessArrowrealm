@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemyData.gd" id="1_enemy"]
+
+[resource]
+script = ExtResource("1_enemy")
+display_name = "Wild Forager"
+max_health = 34.0
+move_speed = 2.8
+contact_damage = 7.0
+home_damage = 0.0
+experience_value = 7
+gold_value = 1
+wood_value = 4

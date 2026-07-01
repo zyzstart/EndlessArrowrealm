@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TalentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/TalentData.gd" id="1_talent"]
+
+[resource]
+script = ExtResource("1_talent")
+key = "gold_income"
+label = "Gold income"
+value = 1.0
+max_rank = 4
+base_cost = 2
+cost_step = 1

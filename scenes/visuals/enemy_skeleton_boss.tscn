@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+radius = 0.42
+height = 0.84
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+radius = 0.48
+height = 1.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_weapon"]
+size = Vector3(0.18, 1.25, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="Material_boss"]
+albedo_color = Color(0.72, 0.62, 0.86, 1)
+
+[node name="EnemySkeletonBossVisual" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+mesh = SubResource("CapsuleMesh_body")
+material_override = SubResource("Material_boss")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.48, 0)
+mesh = SubResource("SphereMesh_head")
+material_override = SubResource("Material_boss")
+
+[node name="Club" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.573576, -0.819152, 0, 0.819152, 0.573576, 0, 0, 0, 1, 0.72, 0.92, -0.18)
+mesh = SubResource("BoxMesh_weapon")
+material_override = SubResource("Material_boss")

@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="BoxMesh" id="BoxMesh_road"]
+size = Vector3(4.2, 0.06, 26)
+
+[sub_resource type="StandardMaterial3D" id="Material_road"]
+albedo_color = Color(0.5, 0.38, 0.21, 1)
+
+[node name="LaneRoadVisual" type="Node3D"]
+
+[node name="Road" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_road")
+material_override = SubResource("Material_road")

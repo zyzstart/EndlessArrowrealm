@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StageData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/StageData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "single_lane_mvp"
+display_name = "Single Lane MVP"
+active_lane_count = 1
+multiplayer_enabled = false
+max_enemies = 60
+victory_talent_points = 1
+base_respawn_seconds = 4.0
+respawn_seconds_per_level = 1.5
+max_respawn_seconds = 18.0
+wild_min_player_level = 2
+max_wild_enemies = 4
+wild_spawn_interval = 9.0

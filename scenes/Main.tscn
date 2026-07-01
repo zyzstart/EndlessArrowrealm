@@ -1,0 +1,355 @@
+[gd_scene load_steps=50 format=3]
+
+[ext_resource type="Script" path="res://scripts/Game.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/GameUI.tscn" id="3_ui"]
+[ext_resource type="PackedScene" path="res://scenes/ui/UpgradePanel.tscn" id="4_upgrade"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DeathPanel.tscn" id="5_death"]
+[ext_resource type="Script" path="res://scripts/Home.gd" id="6_home"]
+[ext_resource type="Script" path="res://scripts/BuildingInteractable.gd" id="7_building"]
+[ext_resource type="PackedScene" path="res://scenes/pets/SproutWisp.tscn" id="8_pet"]
+[ext_resource type="PackedScene" path="res://scenes/ui/BuildingPanel.tscn" id="9_building_panel"]
+[ext_resource type="PackedScene" path="res://scenes/visuals/home_castle.tscn" id="10_home_visual"]
+[ext_resource type="PackedScene" path="res://scenes/visuals/lane_road.tscn" id="11_lane_visual"]
+[ext_resource type="PackedScene" path="res://scenes/visuals/altar_spawner.tscn" id="12_altar_visual"]
+[ext_resource type="PackedScene" path="res://scenes/visuals/wild_camp.tscn" id="13_wild_visual"]
+[ext_resource type="PackedScene" path="res://scenes/visuals/home_building_gold.tscn" id="14_gold_visual"]
+[ext_resource type="PackedScene" path="res://scenes/visuals/home_building_elite.tscn" id="15_elite_visual"]
+[ext_resource type="PackedScene" path="res://scenes/visuals/home_building_equipment.tscn" id="16_equipment_visual"]
+[ext_resource type="PackedScene" path="res://scenes/visuals/home_building_repair.tscn" id="17_repair_visual"]
+[ext_resource type="PackedScene" path="res://scenes/visuals/home_building_home_upgrade.tscn" id="18_home_upgrade_visual"]
+[ext_resource type="PackedScene" path="res://scenes/visuals/home_building_talent.tscn" id="19_talent_visual"]
+[ext_resource type="PackedScene" path="res://scenes/visuals/home_building_pet.tscn" id="20_pet_visual"]
+[ext_resource type="Resource" path="res://resources/buildings/skill_roll_building.tres" id="21_skill_building"]
+[ext_resource type="Resource" path="res://resources/buildings/elite_summon_building.tres" id="22_elite_building"]
+[ext_resource type="Resource" path="res://resources/buildings/equipment_building.tres" id="23_equipment_building"]
+[ext_resource type="Resource" path="res://resources/buildings/repair_building.tres" id="24_repair_building"]
+[ext_resource type="Resource" path="res://resources/buildings/home_upgrade_building.tres" id="25_home_upgrade_building"]
+[ext_resource type="Resource" path="res://resources/buildings/talent_building.tres" id="26_talent_building"]
+[ext_resource type="Resource" path="res://resources/buildings/pet_building.tres" id="27_pet_building"]
+[ext_resource type="Resource" path="res://resources/home/base_home.tres" id="28_home_data"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+size = Vector2(56, 56)
+
+[sub_resource type="BoxMesh" id="BoxMesh_castle"]
+size = Vector3(3.2, 2.6, 3.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lane"]
+size = Vector3(4, 0.05, 26)
+
+[sub_resource type="BoxMesh" id="BoxMesh_building"]
+size = Vector3(1.6, 1.2, 1.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_castle"]
+size = Vector3(3.2, 2.6, 3.2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 1.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_altar"]
+top_radius = 0.85
+bottom_radius = 1.1
+height = 0.9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(56, 0.2, 56)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_camp"]
+top_radius = 0.55
+bottom_radius = 0.75
+height = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Material_ground"]
+albedo_color = Color(0.18, 0.34, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_lane"]
+albedo_color = Color(0.48, 0.38, 0.22, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_castle"]
+albedo_color = Color(0.63, 0.67, 0.72, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_altar"]
+albedo_color = Color(0.42, 0.22, 0.7, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_gold_building"]
+albedo_color = Color(0.95, 0.72, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_elite_building"]
+albedo_color = Color(0.72, 0.2, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_equipment_building"]
+albedo_color = Color(0.2, 0.42, 0.8, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_repair_building"]
+albedo_color = Color(0.28, 0.68, 0.42, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_home_upgrade_building"]
+albedo_color = Color(0.64, 0.58, 0.48, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_talent_building"]
+albedo_color = Color(0.5, 0.35, 0.85, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_pet_building"]
+albedo_color = Color(0.2, 0.72, 0.85, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_wild_camp"]
+albedo_color = Color(0.32, 0.25, 0.18, 1)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="Ground" type="MeshInstance3D" parent="World"]
+mesh = SubResource("PlaneMesh_ground")
+material_override = SubResource("Material_ground")
+
+[node name="GroundCollider" type="StaticBody3D" parent="World"]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/GroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_ground")
+
+[node name="HomeCastle" type="StaticBody3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+collision_layer = 1
+collision_mask = 2
+script = ExtResource("6_home")
+data = ExtResource("28_home_data")
+
+[node name="Body" type="MeshInstance3D" parent="World/HomeCastle"]
+visible = false
+mesh = SubResource("BoxMesh_castle")
+material_override = SubResource("Material_castle")
+
+[node name="Visual" parent="World/HomeCastle" instance=ExtResource("10_home_visual")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/HomeCastle"]
+shape = SubResource("BoxShape3D_castle")
+
+[node name="SpawnLane" type="Node3D" parent="World"]
+
+[node name="LaneGuide" type="Node3D" parent="World/SpawnLane"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -13)
+
+[node name="Visual" parent="World/SpawnLane/LaneGuide" instance=ExtResource("11_lane_visual")]
+
+[node name="LegacyBody" type="MeshInstance3D" parent="World/SpawnLane/LaneGuide"]
+visible = false
+mesh = SubResource("BoxMesh_lane")
+material_override = SubResource("Material_lane")
+
+[node name="SpawnPoint" type="Marker3D" parent="World/SpawnLane"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -25)
+
+[node name="Waypoints" type="Node3D" parent="World/SpawnLane"]
+
+[node name="GateApproach" type="Marker3D" parent="World/SpawnLane/Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14)
+
+[node name="OuterRoad" type="Marker3D" parent="World/SpawnLane/Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7)
+
+[node name="HomeGate" type="Marker3D" parent="World/SpawnLane/Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.4)
+
+[node name="ActiveAltar" type="Node3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -26)
+
+[node name="Visual" parent="World/ActiveAltar" instance=ExtResource("12_altar_visual")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+
+[node name="LegacyBody" type="MeshInstance3D" parent="World/ActiveAltar"]
+visible = false
+mesh = SubResource("CylinderMesh_altar")
+material_override = SubResource("Material_altar")
+
+[node name="WildCamps" type="Node3D" parent="World"]
+
+[node name="WestCamp" type="Marker3D" parent="World/WildCamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -8)
+
+[node name="Body" type="MeshInstance3D" parent="World/WildCamps/WestCamp"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+mesh = SubResource("CylinderMesh_camp")
+material_override = SubResource("Material_wild_camp")
+
+[node name="Visual" parent="World/WildCamps/WestCamp" instance=ExtResource("13_wild_visual")]
+
+[node name="EastCamp" type="Marker3D" parent="World/WildCamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -8)
+
+[node name="Body" type="MeshInstance3D" parent="World/WildCamps/EastCamp"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+mesh = SubResource("CylinderMesh_camp")
+material_override = SubResource("Material_wild_camp")
+
+[node name="Visual" parent="World/WildCamps/EastCamp" instance=ExtResource("13_wild_visual")]
+
+[node name="Buildings" type="Node3D" parent="World"]
+
+[node name="SkillRollBuilding" type="Area3D" parent="World/Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.6, 3.2)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("7_building")
+data = ExtResource("21_skill_building")
+
+[node name="Body" type="MeshInstance3D" parent="World/Buildings/SkillRollBuilding"]
+visible = false
+mesh = SubResource("BoxMesh_building")
+material_override = SubResource("Material_gold_building")
+
+[node name="Visual" parent="World/Buildings/SkillRollBuilding" instance=ExtResource("14_gold_visual")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Buildings/SkillRollBuilding"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="EliteSummonBuilding" type="Area3D" parent="World/Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.6, 3.2)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("7_building")
+data = ExtResource("22_elite_building")
+
+[node name="Body" type="MeshInstance3D" parent="World/Buildings/EliteSummonBuilding"]
+visible = false
+mesh = SubResource("BoxMesh_building")
+material_override = SubResource("Material_elite_building")
+
+[node name="Visual" parent="World/Buildings/EliteSummonBuilding" instance=ExtResource("15_elite_visual")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Buildings/EliteSummonBuilding"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="EquipmentBuilding" type="Area3D" parent="World/Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.6, -3.2)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("7_building")
+data = ExtResource("23_equipment_building")
+
+[node name="Body" type="MeshInstance3D" parent="World/Buildings/EquipmentBuilding"]
+visible = false
+mesh = SubResource("BoxMesh_building")
+material_override = SubResource("Material_equipment_building")
+
+[node name="Visual" parent="World/Buildings/EquipmentBuilding" instance=ExtResource("16_equipment_visual")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Buildings/EquipmentBuilding"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="RepairBuilding" type="Area3D" parent="World/Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.6, -3.2)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("7_building")
+data = ExtResource("24_repair_building")
+
+[node name="Body" type="MeshInstance3D" parent="World/Buildings/RepairBuilding"]
+visible = false
+mesh = SubResource("BoxMesh_building")
+material_override = SubResource("Material_repair_building")
+
+[node name="Visual" parent="World/Buildings/RepairBuilding" instance=ExtResource("17_repair_visual")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Buildings/RepairBuilding"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="HomeUpgradeBuilding" type="Area3D" parent="World/Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 0.6, 0)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("7_building")
+data = ExtResource("25_home_upgrade_building")
+
+[node name="Body" type="MeshInstance3D" parent="World/Buildings/HomeUpgradeBuilding"]
+visible = false
+mesh = SubResource("BoxMesh_building")
+material_override = SubResource("Material_home_upgrade_building")
+
+[node name="Visual" parent="World/Buildings/HomeUpgradeBuilding" instance=ExtResource("18_home_upgrade_visual")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Buildings/HomeUpgradeBuilding"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="TalentBuilding" type="Area3D" parent="World/Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 5.2)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("7_building")
+data = ExtResource("26_talent_building")
+
+[node name="Body" type="MeshInstance3D" parent="World/Buildings/TalentBuilding"]
+visible = false
+mesh = SubResource("BoxMesh_building")
+material_override = SubResource("Material_talent_building")
+
+[node name="Visual" parent="World/Buildings/TalentBuilding" instance=ExtResource("19_talent_visual")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Buildings/TalentBuilding"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="PetBuilding" type="Area3D" parent="World/Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -5.2)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("7_building")
+data = ExtResource("27_pet_building")
+
+[node name="Body" type="MeshInstance3D" parent="World/Buildings/PetBuilding"]
+visible = false
+mesh = SubResource("BoxMesh_building")
+material_override = SubResource("Material_pet_building")
+
+[node name="Visual" parent="World/Buildings/PetBuilding" instance=ExtResource("20_pet_visual")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Buildings/PetBuilding"]
+shape = SubResource("SphereShape3D_interact")
+
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 6)
+
+[node name="StarterPet" parent="." instance=ExtResource("8_pet")]
+owner_path = NodePath("../Player")
+enemy_container_path = NodePath("../Enemies")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.573576, 0.819152, 0, -0.819152, 0.573576, 0, 22, 18)
+current = true
+fov = 48.0
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.707107, -0.353553, 0.612372, 0, 0.866025, 0.5, -0.707107, -0.353553, 0.612372, 0, 0, 0)
+light_energy = 2.0
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="Pickups" type="Node3D" parent="."]
+
+[node name="RepairWorkers" type="Node3D" parent="."]
+
+[node name="RunTimer" type="Timer" parent="."]
+autostart = true
+
+[node name="WildSpawnTimer" type="Timer" parent="."]
+wait_time = 9.0
+autostart = true
+
+[node name="GameUI" parent="." instance=ExtResource("3_ui")]
+
+[node name="UpgradePanel" parent="." instance=ExtResource("4_upgrade")]
+visible = false
+
+[node name="BuildingPanel" parent="." instance=ExtResource("9_building_panel")]
+visible = false
+
+[node name="DeathPanel" parent="." instance=ExtResource("5_death")]
+visible = false

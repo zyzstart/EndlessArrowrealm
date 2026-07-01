@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ExperienceOrb.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/visuals/xp_pickup.tscn" id="2_visual"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_orb"]
+radius = 0.28
+
+[sub_resource type="SphereMesh" id="SphereMesh_orb"]
+radius = 0.28
+height = 0.56
+
+[sub_resource type="StandardMaterial3D" id="Material_experience"]
+albedo_color = Color(0.25, 0.85, 0.35, 1)
+
+[node name="ExperienceOrb" type="Area3D"]
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("SphereMesh_orb")
+material_override = SubResource("Material_experience")
+
+[node name="Visual" parent="." instance=ExtResource("2_visual")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("SphereShape3D_orb")

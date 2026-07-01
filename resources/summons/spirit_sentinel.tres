@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SummonData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/SummonData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "spirit_sentinel"
+display_name = "Spirit Sentinel"
+attack_damage = 6.0
+owner_damage_multiplier = 0.55
+attack_range = 12.0
+attack_cooldown = 0.75
+projectile_speed = 15.0
+projectile_lifetime = 1.0
+lifetime = 6.0

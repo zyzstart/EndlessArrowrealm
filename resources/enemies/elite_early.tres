@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemyData.gd" id="1_enemy"]
+
+[resource]
+script = ExtResource("1_enemy")
+display_name = "Hungry Elite"
+max_health = 70.0
+move_speed = 2.8
+contact_damage = 10.0
+home_damage = 16.0
+experience_value = 18
+gold_value = 10
+wood_value = 8
+ability = "rush"
+ability_radius = 0.0
+ability_interval = 0.0
+ability_value = 0.7

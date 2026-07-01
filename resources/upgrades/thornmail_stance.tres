@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/UpgradeData.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = "thornmail_stance"
+title = "Thornmail Stance"
+description = "Passive: enemies that hit you take 5 counter damage."
+school = "counter"
+stat = "counter_damage"
+value = 5.0
+min_level = 2

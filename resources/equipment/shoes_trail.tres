@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EquipmentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EquipmentData.gd" id="1_equipment"]
+
+[resource]
+script = ExtResource("1_equipment")
+slot = "shoes"
+label = "Trail Shoes"
+stat = "move_speed"
+value = 0.25
+max_rank = 3

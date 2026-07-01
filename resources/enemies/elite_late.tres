@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemyData.gd" id="1_enemy"]
+
+[resource]
+script = ExtResource("1_enemy")
+display_name = "Oathbreaker Elite"
+max_health = 210.0
+move_speed = 2.1
+contact_damage = 16.0
+home_damage = 40.0
+experience_value = 45
+gold_value = 26
+wood_value = 22
+ability = "siege_aura"
+ability_radius = 7.0
+ability_interval = 2.5
+ability_value = 5.0
